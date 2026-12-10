@@ -4,15 +4,21 @@
  */
 import { reactive } from 'vue'
 
+/** Unread notifications count shown when `notifications` is on. */
+export const UNREAD_NOTIFICATIONS = 3
+
 export const chipSettings = reactive({
   loggedIn: true,
   /** Logged in only: article is saved (filled bookmark + collection chip) or not. */
   saved: true,
-  /** Logged in only: the header's user menu opens from "⋯" instead of the avatar. */
-  ellipsisUserMenu: false,
   /**
-   * Logged in only. 'reader' (self-identified reader): notifications move into
-   * the user menu and revisions into the blue "⋯". 'editor': bell + chip as before.
+   * Logged in, users who have edited only: unread count on the header bell.
+   * Self-identified readers have no notifications.
+   */
+  notifications: false,
+  /**
+   * Logged in only. 'reader' (self-identified reader): no notifications, a
+   * shorter user menu, and revisions in the blue "⋯". 'editor': bell + chip as before.
    */
   audience: 'reader' as 'reader' | 'editor',
   /** Logged in only: illustrative home button in the header (goes nowhere). */

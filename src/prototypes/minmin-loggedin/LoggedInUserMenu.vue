@@ -2,15 +2,15 @@
 /**
  * Logged-in user menu (production Minerva's account menu): username, then
  * Talk, Sandbox, Saved, Dashboard, Watchlist, Contributions and Log out.
+ * Self-identified readers get only Saved, Watchlist and Log out (no notifications).
  * Links open the wiki being read; Log out switches the prototype to logged out.
  */
 import { computed, ref } from 'vue'
 import { CdxButton, CdxIcon, CdxPopover } from '@wikimedia/codex'
 import {
-  cdxIconBellOutline,
   cdxIconBookmarkList,
   cdxIconDownTriangle,
-  cdxIconEllipsis,
+  cdxIconHome,
   cdxIconLogOut,
   cdxIconSandbox,
   cdxIconUserAvatar,
@@ -36,22 +36,23 @@ const triggerRef = ref<InstanceType<typeof CdxButton> | null>(null)
 const wiki = computed(() => `https://${wikiHostFromLang(props.lang)}/wiki/`)
 const userSlug = computed(() => encodeURIComponent(props.username.replace(/ /g, '_')))
 
-const links = computed(() => [
-  // Self-identified readers: notifications live here instead of a header bell.
-  ...(chipSettings.audience === 'reader'
-    ? [{ label: 'Notifications', icon: cdxIconBellOutline, href: `${wiki.value}Special:Notifications` }]
-    : []),
-  { label: 'Talk', icon: cdxIconUserTalk, href: `${wiki.value}User_talk:${userSlug.value}` },
-  { label: 'Sandbox', icon: cdxIconSandbox, href: `${wiki.value}User:${userSlug.value}/sandbox` },
-  { label: 'Saved', icon: cdxIconBookmarkList, href: `${wiki.value}Special:ReadingLists` },
-  { label: 'Dashboard', icon: cdxIconViewCompact, href: `${wiki.value}Special:Homepage` },
-  { label: 'Watchlist', icon: cdxIconWatchlist, href: `${wiki.value}Special:Watchlist` },
-  {
-    label: 'Contributions',
-    icon: cdxIconUserContributions,
-    href: `${wiki.value}Special:Contributions/${userSlug.value}`,
-  },
-])
+/** Editing tools: hidden from self-identified readers for now. */
+const EDITOR_ONLY = new Set(['Talk', 'Sandbox', 'Dashboard', 'Contributions'])
+
+const links = computed(() =>
+  [
+    { label: 'Talk', icon: cdxIconUserTalk, href: `${wiki.value}User_talk:${userSlug.value}` },
+    { label: 'Sandbox', icon: cdxIconSandbox, href: `${wiki.value}User:${userSlug.value}/sandbox` },
+    { label: 'Saved', icon: cdxIconBookmarkList, href: `${wiki.value}Special:ReadingLists` },
+    { label: 'Dashboard', icon: cdxIconViewCompact, href: `${wiki.value}Special:Homepage` },
+    { label: 'Watchlist', icon: cdxIconWatchlist, href: `${wiki.value}Special:Watchlist` },
+    {
+      label: 'Contributions',
+      icon: cdxIconUserContributions,
+      href: `${wiki.value}Special:Contributions/${userSlug.value}`,
+    },
+  ].filter((link) => chipSettings.audience === 'editor' || !EDITOR_ONLY.has(link.label)),
+)
 
 function logOut(): void {
   open.value = false
@@ -69,11 +70,8 @@ function logOut(): void {
     :aria-expanded="open"
     @click="open = !open"
   >
-    <CdxIcon v-if="chipSettings.ellipsisUserMenu" :icon="cdxIconEllipsis" />
-    <template v-else>
-      <CdxIcon :icon="cdxIconUserAvatarOutline" />
-      <CdxIcon class="loggedin-user-menu__caret" :icon="cdxIconDownTriangle" size="x-small" />
-    </template>
+    <CdxIcon :icon="cdxIconUserAvatarOutline" />
+    <CdxIcon class="loggedin-user-menu__caret" :icon="cdxIconDownTriangle" size="x-small" />
   </CdxButton>
 
   <CdxPopover
@@ -92,7 +90,8 @@ function logOut(): void {
           target="_blank"
           rel="noopener"
         >
-          <CdxIcon :icon="cdxIconUserAvatar" />
+          <!-- Home icon here unless the header already surfaces a home link. -->
+          <CdxIcon :icon="chipSettings.homeButton ? cdxIconUserAvatar : cdxIconHome" />
           <span>{{ props.username }}</span>
         </a>
       </li>

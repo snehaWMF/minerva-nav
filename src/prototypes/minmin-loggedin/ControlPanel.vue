@@ -54,7 +54,7 @@ const saved = computed({
         </div>
         <div class="control-panel__divided">
           <CdxCheckbox v-model="chipSettings.homeButton">Surface link to home</CdxCheckbox>
-          <CdxCheckbox v-model="chipSettings.ellipsisUserMenu">Ellipsis instead of user menu</CdxCheckbox>
+          <CdxCheckbox v-model="chipSettings.notifications">Unread notifications</CdxCheckbox>
         </div>
       </div>
     </CdxField>

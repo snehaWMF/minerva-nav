@@ -24,7 +24,8 @@ import type { Theme } from '@/theme'
 import { chipMessages } from './chipI18n'
 import LoggedInUserMenu from './LoggedInUserMenu.vue'
 import LoggedOutUserMenu from './LoggedOutUserMenu.vue'
-import { chipSettings } from './settings'
+import NotificationBadge from './NotificationBadge.vue'
+import { chipSettings, UNREAD_NOTIFICATIONS } from './settings'
 import wordmarkSrc from './wordmark-25.png'
 
 const props = withDefaults(
@@ -130,16 +131,21 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           <CdxButton v-if="chipSettings.homeButton" weight="quiet" aria-label="Home">
             <CdxIcon :icon="cdxIconHome" />
           </CdxButton>
-          <!-- Self-identified readers find notifications in the user menu instead. -->
+          <!-- Self-identified readers have no notifications. -->
           <a
             v-if="chipSettings.audience === 'editor'"
-            class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only"
+            class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only minimal-header__notifications"
             :href="notificationsUrl"
             target="_blank"
             rel="noopener"
-            aria-label="Notifications"
+            :aria-label="
+              chipSettings.notifications
+                ? `Notifications, ${UNREAD_NOTIFICATIONS} unread`
+                : 'Notifications'
+            "
           >
             <CdxIcon class="minimal-header__bell" :icon="cdxIconBellOutline" />
+            <NotificationBadge v-if="chipSettings.notifications" :count="UNREAD_NOTIFICATIONS" />
           </a>
           <!-- Own box, so the menu Codex draws beside the button can't push the icons. -->
           <span class="minimal-header__menu"><LoggedInUserMenu :lang="props.lang" /></span>
@@ -161,16 +167,21 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           <CdxButton v-if="chipSettings.homeButton" weight="quiet" aria-label="Home">
             <CdxIcon :icon="cdxIconHome" />
           </CdxButton>
-          <!-- Self-identified readers find notifications in the user menu instead. -->
+          <!-- Self-identified readers have no notifications. -->
           <a
             v-if="chipSettings.audience === 'editor'"
-            class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only"
+            class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only minimal-header__notifications"
             :href="notificationsUrl"
             target="_blank"
             rel="noopener"
-            aria-label="Notifications"
+            :aria-label="
+              chipSettings.notifications
+                ? `Notifications, ${UNREAD_NOTIFICATIONS} unread`
+                : 'Notifications'
+            "
           >
             <CdxIcon class="minimal-header__bell" :icon="cdxIconBellOutline" />
+            <NotificationBadge v-if="chipSettings.notifications" :count="UNREAD_NOTIFICATIONS" />
           </a>
           <!-- Own box, so the menu Codex draws beside the button can't push the icons. -->
           <span class="minimal-header__menu"><LoggedInUserMenu :lang="props.lang" /></span>
@@ -298,6 +309,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
  * Optical alignment. The bell's body ends at y=16 of 20 with only a small
  * clapper below, so it reads high beside the home and avatar icons: drop it 1px.
  */
+.minimal-header__notifications {
+  position: relative;
+  /* Codex buttons clip their content; the badge pokes out of the corner. */
+  overflow: visible;
+}
+
 .minimal-header__bell {
   transform: translateY(1px);
 }

@@ -22,6 +22,13 @@ export const collections: Collection[] = [
   },
   { id: 'later', name: 'To read later', articles: new Set() },
   { id: 'art', name: 'Art history', articles: new Set(['en:Surrealism', 'en:Dada']) },
+  {
+    id: 'zombie',
+    name: 'Zombie movies list',
+    articles: new Set([
+      'en:Night of the Day of the Dawn of the Son of the Bride of the Return of the Revenge of the Terror of the Attack of the Evil, Mutant, Alien, Flesh Eating, Hellbound, Zombified Living Dead',
+    ]),
+  },
 ]
 
 /** Shown when the collection chip is on but the article is in none of the lists above. */
