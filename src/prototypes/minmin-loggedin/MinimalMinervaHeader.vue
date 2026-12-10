@@ -141,9 +141,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           >
             <CdxIcon class="minimal-header__bell" :icon="cdxIconBellOutline" />
           </a>
-          <LoggedInUserMenu :lang="props.lang" />
+          <!-- Own box, so the menu Codex draws beside the button can't push the icons. -->
+          <span class="minimal-header__menu"><LoggedInUserMenu :lang="props.lang" /></span>
         </template>
-        <LoggedOutUserMenu v-else />
+        <span v-else class="minimal-header__menu"><LoggedOutUserMenu /></span>
       </div>
     </div>
   </div>
@@ -171,9 +172,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           >
             <CdxIcon class="minimal-header__bell" :icon="cdxIconBellOutline" />
           </a>
-          <LoggedInUserMenu :lang="props.lang" />
+          <!-- Own box, so the menu Codex draws beside the button can't push the icons. -->
+          <span class="minimal-header__menu"><LoggedInUserMenu :lang="props.lang" /></span>
         </template>
-        <LoggedOutUserMenu v-else />
+        <span v-else class="minimal-header__menu"><LoggedOutUserMenu /></span>
       </div>
     </div>
 
@@ -279,6 +281,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   align-items: center;
   justify-content: flex-end;
   gap: var(--spacing-12, 2px);
+}
+
+/* Holds a user menu and its popover, so opening it adds nothing to the icon row. */
+.minimal-header__menu {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .minimal-header__account :deep(.cdx-button) {

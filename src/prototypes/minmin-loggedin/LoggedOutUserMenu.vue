@@ -10,6 +10,7 @@ import {
   cdxIconHeart,
   cdxIconSettings,
   cdxIconUserAvatar,
+  cdxIconUserAvatarOutline,
 } from '@wikimedia/codex-icons'
 
 import { useConfig } from '@/composables/useConfig'
@@ -41,7 +42,8 @@ function openSettings(): void {
     :aria-expanded="open"
     @click="open = !open"
   >
-    <CdxIcon :icon="cdxIconUserAvatar" />
+    <!-- Same outline avatar + caret as the logged-in menu. -->
+    <CdxIcon :icon="cdxIconUserAvatarOutline" />
     <!-- Production Minerva's small expand caret beside the avatar. -->
     <CdxIcon class="minimal-user-menu__caret" :icon="cdxIconDownTriangle" size="x-small" />
   </CdxButton>
@@ -50,7 +52,7 @@ function openSettings(): void {
     v-model:open="open"
     class="minimal-user-menu__popover"
     :anchor="triggerRef"
-    placement="bottom"
+    placement="bottom-end"
     :render-in-place="true"
   >
     <ul class="minimal-user-menu__list" role="menu">
@@ -117,6 +119,8 @@ function openSettings(): void {
 
 .minimal-user-menu__caret {
   color: var(--color-subtle, #54595d);
+  /* Matches the logged-in caret: the triangle sits low in its box. */
+  transform: translateY(-0.5px);
 }
 
 .minimal-user-menu__list {
