@@ -1,1 +1,0 @@
-import{cd as t}from"./index-B7mJbALP.js";function r(o){return o.startsWith("cdxIcon")?o:`cdxIcon${o.split("-").map(c=>c.charAt(0).toUpperCase()+c.slice(1)).join("")}`}function e(o){const n=r(o);return t[n]}export{e as r};
