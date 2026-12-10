@@ -8,7 +8,7 @@ import { computed, ref } from 'vue'
 import { CdxButton, CdxIcon, CdxPopover } from '@wikimedia/codex'
 import {
   cdxIconBellOutline,
-  cdxIconBookmark,
+  cdxIconBookmarkList,
   cdxIconDownTriangle,
   cdxIconEllipsis,
   cdxIconLogOut,
@@ -43,7 +43,7 @@ const links = computed(() => [
     : []),
   { label: 'Talk', icon: cdxIconUserTalk, href: `${wiki.value}User_talk:${userSlug.value}` },
   { label: 'Sandbox', icon: cdxIconSandbox, href: `${wiki.value}User:${userSlug.value}/sandbox` },
-  { label: 'Saved', icon: cdxIconBookmark, href: `${wiki.value}Special:ReadingLists` },
+  { label: 'Saved', icon: cdxIconBookmarkList, href: `${wiki.value}Special:ReadingLists` },
   { label: 'Dashboard', icon: cdxIconViewCompact, href: `${wiki.value}Special:Homepage` },
   { label: 'Watchlist', icon: cdxIconWatchlist, href: `${wiki.value}Special:Watchlist` },
   {

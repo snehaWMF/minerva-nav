@@ -9,6 +9,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { CdxButton, CdxDialog, CdxIcon, CdxMenuButton, CdxPopover } from '@wikimedia/codex'
 import {
   cdxIconBookmark,
+  cdxIconBookmarkList,
   cdxIconBookmarkOutline,
   cdxIconEdit,
   cdxIconEllipsis,
@@ -280,7 +281,7 @@ async function share(): Promise<void> {
         :aria-label="`In collection ${c.name}`"
         @click="emit('open-collection', c.id)"
       >
-        <CdxIcon :icon="cdxIconBookmark" />
+        <CdxIcon :icon="cdxIconBookmarkList" />
         {{ c.name }}
       </CdxButton>
 
