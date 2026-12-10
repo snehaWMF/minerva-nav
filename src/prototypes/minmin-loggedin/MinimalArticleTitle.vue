@@ -424,6 +424,18 @@ async function share(): Promise<void> {
 
 /* Ellipsis: bare progressive icon, no chip fill (mock). */
 /* The menu button's trigger is a plain CdxButton (not a toggle button). */
+/* The 24px "⋯" button sits in a row as tall as the chips: centre it on them. */
+.minimal-title__more-wrap {
+  display: flex;
+  align-items: center;
+}
+
+/* Codex's menu-button box takes the text line height; shrink it to the button. */
+.minimal-title__more.cdx-menu-button {
+  display: flex;
+  flex-direction: column;
+}
+
 .minimal-title__more > :deep(.cdx-button) {
   min-width: 24px;
   min-height: 24px;

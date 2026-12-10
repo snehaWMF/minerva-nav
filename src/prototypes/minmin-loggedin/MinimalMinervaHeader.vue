@@ -116,22 +116,16 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     </div>
 
     <div v-else class="minimal-header__bar minimal-header__bar--compact">
-      <!-- Logged out: search on the left, wordmark centred (unchanged from before). -->
-      <div v-if="!chipSettings.loggedIn" class="minimal-header__start">
-        <CdxButton weight="quiet" aria-label="Search Wikipedia" @click="openSearch">
-          <CdxIcon :icon="cdxIconSearch" />
-        </CdxButton>
-      </div>
-
+      <!-- Wordmark on the left in both account states; search sits with the account icons. -->
       <RouterLink class="minimal-header__brand" :to="mainPageLink" aria-label="Visit the main page">
         <img class="minimal-header__wordmark" :src="wordmarkSrc" alt="Wikipedia" />
       </RouterLink>
 
       <div class="minimal-header__account">
+        <CdxButton weight="quiet" aria-label="Search Wikipedia" @click="openSearch">
+          <CdxIcon :icon="cdxIconSearch" />
+        </CdxButton>
         <template v-if="chipSettings.loggedIn">
-          <CdxButton weight="quiet" aria-label="Search Wikipedia" @click="openSearch">
-            <CdxIcon :icon="cdxIconSearch" />
-          </CdxButton>
           <!-- Illustrative only: no destination yet. -->
           <CdxButton v-if="chipSettings.homeButton" weight="quiet" aria-label="Home">
             <CdxIcon :icon="cdxIconHome" />
@@ -156,9 +150,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
   <header ref="headerRef" class="minimal-header" data-skin="mobile" :data-theme="props.theme">
     <div class="minimal-header__bar">
-      <!-- Logged out: spacer as wide as the right side keeps the wordmark centred. -->
-      <span v-if="!chipSettings.loggedIn" class="minimal-header__start" aria-hidden="true" />
-
       <RouterLink class="minimal-header__brand" :to="mainPageLink" aria-label="Visit the main page">
         <img class="minimal-header__wordmark" :src="wordmarkSrc" alt="Wikipedia" />
       </RouterLink>
@@ -260,18 +251,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 .minimal-header__sticky[data-theme='dark'] .minimal-header__wordmark {
   filter: invert(1) hue-rotate(180deg);
-}
-
-/* Logged out only: equal-width left side so the wordmark sits centred. */
-.minimal-header__start {
-  display: flex;
-  flex: 1 1 0;
-  justify-content: flex-start;
-  height: 32px;
-}
-
-.minimal-header__start :deep(.cdx-button) {
-  color: var(--color-base, #202122);
 }
 
 .minimal-header__brand {
